@@ -1291,12 +1291,12 @@ function renderContentList(subjectId) {
                     }
                 }).join('')}
             </div>
-            
+            <div style="text-align: center; margin: 40px 0 20px 0; font-size: 1.5rem; color: #ffffff; opacity: 0.8;">
+                סרטוני לימוד באדיבות: אריאל ליבזון
+            </div>
+
             <button class="btn-back" onclick="router('subject_select', 'explanations')">חזור לנושאים</button>
 
-            <div style="text-align: center; margin: 40px 0 20px 0; font-size: 0.75rem; color: #94a3b8; opacity: 0.8;">
-                סרטוני לימוד באדיבות: אריאל לבזון
-            </div>
         </section>
     `;
 }
