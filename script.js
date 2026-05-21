@@ -1123,9 +1123,12 @@ function renderHomePage() {
         </p>
             <div class="form-container">
                 <form onsubmit="handleContact(event)">
-                    <input type="text" placeholder="שם מלא" required>
-                    <input type="email" placeholder="אימייל" required>
-                    <textarea rows="5" placeholder="הודעה..." required></textarea>
+                    <input type="text" name="user_name" placeholder="שם מלא" required>
+                    
+                    <input type="email" name="user_email" placeholder="אימייל" required>
+                    
+                    <textarea name="message" rows="5" placeholder="הודעה..." required></textarea>
+                    
                     <button type="submit" class="btn-main" style="width:100%">שלח הודעה</button>
                 </form>
             </div>
@@ -1813,7 +1816,67 @@ window.scrollTestimonials = function(direction) {
 
 window.handleContact = function(e) {
     e.preventDefault();
-    alert('ההודעה נשלחה בהצלחה!');
+    
+    // 1. השגת נתוני המשתמש המחובר כרגע מ-Firebase Auth
+    const auth = getAuth();
+    const currentUser = auth.currentUser;
+
+    // 2. הגנה: אם המשתמש לא מחובר בכלל, נחסום את השליחה
+    if (!currentUser) {
+        if (typeof window.showCustomAlert === 'function') {
+            window.showCustomAlert('עליך להיות מחובר למערכת כדי לשלוח הודעה! 🔒', 'error');
+        } else {
+            alert('עליך להיות מחובר למערכת כדי לשלוח הודעה!');
+        }
+        return; // עוצר את הפונקציה כאן
+    }
+
+    // 3. שליפת הערכים שהמשתמש הקליד בפועל בטופס
+    const formData = new FormData(e.target);
+    const typedName = formData.get('user_name')?.trim();
+    const typedEmail = formData.get('user_email')?.trim().toLowerCase();
+
+    // 4. שליפת הנתונים האמיתיים של המשתמש מתוך ה-Auth
+    const realName = currentUser.displayName?.trim();
+    const realEmail = currentUser.email?.trim().toLowerCase();
+
+    // 5. בדיקת התאמה עבור האימייל
+    if (typedEmail !== realEmail) {
+        if (typeof window.showCustomAlert === 'function') {
+            window.showCustomAlert('שגיאה: האימייל שהזנת אינו תואם לאימייל של החשבון שלך! ❌', 'error');
+        } else {
+            alert('שגיאה: האימייל שהזנת אינו תואם לאימייל של החשבון שלך!');
+        }
+        return; // עוצר את השליחה
+    }
+
+    // 6. בדיקת התאמה עבור השם המלא (רק אם קיים שם בחשבון)
+    if (realName && typedName !== realName) {
+        if (typeof window.showCustomAlert === 'function') {
+            window.showCustomAlert('שגיאה: השם שהזנת אינו תואם לשם המשתמש שלך! ❌', 'error');
+        } else {
+            alert('שגיאה: השם שהזנת אינו תואם לשם המשתמש שלך!');
+        }
+        return; // עוצר את השליחה
+    }
+
+    // 7. אם הכל תקין והנתונים תואמים - שולחים את המייל ל-EmailJS
+    emailjs.sendForm('service_dqa02j8', 'template_i5v64r8', e.target)
+        .then(function() {
+            if (typeof window.showCustomAlert === 'function') {
+                window.showCustomAlert('ההודעה נשלחה בהצלחה! ✨', 'success');
+            } else {
+                alert('ההודעה נשלחה בהצלחה! ✨');
+            }
+            e.target.reset(); // איפוס הטופס
+        }, function(error) {
+            console.error('שגיאה מלאה מ-EmailJS:', error.text || error);
+            if (typeof window.showCustomAlert === 'function') {
+                window.showCustomAlert('אירעה שגיאה בשליחת ההודעה.', 'error');
+            } else {
+                alert('אירעה שגיאה בשליחת ההודעה.');
+            }
+        });
 };
 
 window.checkAnswers = function(exId) {
@@ -3366,13 +3429,11 @@ function handleProfileFileSelect(event) {
         const previewImg = document.getElementById('crop-preview-img');
         previewImg.src = originalImageSrc;
         
-        // איפוס מיקומים וזום מוחלט
-        currentOffsetX = 0;
-        currentOffsetY = 0;
+        // איפוס הזום ל-1 כברירת מחדל לפתיחה
         document.getElementById('profile-zoom').value = 1;
         
         previewImg.onload = function() {
-            // ממקם את התמונה בדיוק באמצע כברירת מחדל
+            // ממקם את התמונה ומחיל את הזום ההתחלתי
             updateCropTransform();
         };
         
@@ -3386,15 +3447,15 @@ function updateCropTransform() {
     const scale = document.getElementById('profile-zoom').value;
     const previewImg = document.getElementById('crop-preview-img');
     if (previewImg) {
-        previewImg.style.transform = `translate(${currentOffsetX}px, ${currentOffsetY}px) scale(${scale})`;
+        // הוסר ה-translate, נשאר רק scale
+        previewImg.style.transform = `scale(${scale})`;
     }
 }
 
-// קישור פונקציית הסליידר לעדכון המשולב
+// קישור פונקציית הסליידר לעדכון הזום
 function updateCropZoom() {
     updateCropTransform();
 }
-
 /* לוגיקת גרירת התמונה עם העכבר/מגע */
 function startCropDrag(e) {
     isDraggingCrop = true;
@@ -4384,5 +4445,31 @@ window.showCustomAlert = function(message, type = 'success') {
         }, 400);
     }, 3000);
 };
+
+// אתחול EmailJS עם ה-Public Key שלך
+emailjs.init("IbRpfo53sxGuf4aZY"); 
+
+// האזנה לשליחת טופס יצירת קשר
+document.getElementById('contact-form')?.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    // שליחת הטופס באמצעות השירות
+    emailjs.sendForm('service_dqa02j8', 'template_i5v64r8', this)
+        .then(function() {
+            if (typeof window.showCustomAlert === 'function') {
+                window.showCustomAlert('הודעתך נשלחה בהצלחה! ✨', 'success');
+            } else {
+                alert('הודעתך נשלחה בהצלחה! ✨');
+            }
+            document.getElementById('contact-form').reset();
+        }, function(error) {
+            // במקום להדפיס רק את error, נדפיס את הטקסט המלא של השגיאה שחוזר מהשרת
+            console.error('שגיאה מלאה מ-EmailJS:', error.text || error);
+            
+            if (typeof window.showCustomAlert === 'function') {
+                window.showCustomAlert('אירעה שגיאה בשליחת ההודעה.', 'error');
+            }
+        });
+});
 
 window.addEventListener("load", () => { initSparkleEffect(); });
