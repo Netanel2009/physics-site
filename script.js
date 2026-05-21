@@ -3887,26 +3887,27 @@ window.checkAchievements = checkAchievements;
    14. אתחול ראשוני
    ========================================= */
 window.addEventListener("load", () => {
-    if (!sessionStorage.getItem("loaderShown")) {
-        createParticles();
-        startTypingAnimation();
+    if (!sessionStorage.getItem("loaderShown")) {
+        createParticles();
+        startTypingAnimation();
 
-        setTimeout(() => {
-            const loader = document.getElementById('loading-screen');
-            if (loader) {
-                loader.classList.add('fade-out');
-                document.querySelector(".chat-fab").style.display = "flex";
-                setTimeout(() => { loader.remove(); }, 800);
-            }
-            window.router('home');
-        }, 2500);
+        // שינינו את ההשהיה ל-4500 מילישניות (תוספת של 2 שניות)
+        setTimeout(() => {
+            const loader = document.getElementById('loading-screen');
+            if (loader) {
+                loader.classList.add('fade-out');
+                document.querySelector(".chat-fab").style.display = "flex";
+                setTimeout(() => { loader.remove(); }, 800);
+            }
+            window.router('home');
+        }, 5000); // <--- כאן בוצע השינוי מ-2500 ל-4500
 
-        sessionStorage.setItem("loaderShown", "true");
-    } else {
-        const loader = document.getElementById('loading-screen');
-        if (loader) loader.remove();
-        window.router('home');
-    }
+        sessionStorage.setItem("loaderShown", "true");
+    } else {
+        const loader = document.getElementById('loading-screen');
+        if (loader) loader.remove();
+        window.router('home');
+    }
 });
 
 /* =========================================
