@@ -1306,7 +1306,7 @@ function renderExerciseList(subjectId) {
     const app = document.getElementById('app-container');
     app.innerHTML = `
         <section style="min-height:100vh; padding-top:40px;">
-            <h2 class="section-title">רשימת תרגול</h2>
+            <h2 class="section-title" style="color: white;">רשימת תרגול</h2>
             <div class="grid-full">
                 ${items.map(item => `
                     <div class="card" onclick="router('active_exercise', '${item.id}')" style="background: ${item.image}">
@@ -1472,7 +1472,7 @@ async function renderActiveExercise(exId) {
 
     let html = `
         <section style="min-height:100vh; padding-top:40px;">
-            <h2 class="section-title">תרגול שאלות (10 שאלות אקראיות)</h2>
+            <h2 class="section-title" style="color: white;">תרגול שאלות</h2>
             <div class="form-container" style="text-align:right; direction:rtl; max-width:800px;">
                 <div id="exercise-container">
                     ${currentActiveQuestions.map((q, i) => `
@@ -1797,15 +1797,43 @@ window.handleCategoryClick = function(catId) {
 };
 
 
-window.scrollToSection = function(id) {
-    if (!document.getElementById(id)) {
-        window.router('home');
-        setTimeout(() => {
-            const el = document.getElementById(id);
-            if(el) el.scrollIntoView({behavior: 'smooth'});
-        }, 100);
+window.scrollToSection = function(sectionId) {
+    // רשימת שמות אפשריים לכל אזור, כדי לתפוס גם שמות לא סטנדרטיים
+    const mapIds = {
+        'testimonials': ['testimonials', 'dynamic-comments', 'comments-section'],
+        'about': ['about', 'about-section'],
+        'learning': ['learning', 'learning-center'],
+        'contact': ['contact', 'contact-section'],
+        'how-it-works': ['how-it-works']
+    };
+
+    // מציאת כל ה-IDs האפשריים לפי הקלט
+    const possibleIds = mapIds[sectionId] || [sectionId];
+    let element = null;
+
+    // חיפוש האלמנט לפי אחד השמות האפשריים
+    for (let id of possibleIds) {
+        element = document.getElementById(id);
+        if (element) break;
+    }
+    
+    if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
     } else {
-        document.getElementById(id).scrollIntoView({behavior: 'smooth'});
+        // אם לא נמצא, נווט לבית ואז נסה לגלול
+        if (typeof window.router === 'function') {
+            window.router('home');
+            setTimeout(() => {
+                // נסיון נוסף אחרי טעינת עמוד הבית
+                for (let id of possibleIds) {
+                    let newElement = document.getElementById(id);
+                    if (newElement) {
+                        newElement.scrollIntoView({ behavior: 'smooth' });
+                        break;
+                    }
+                }
+            }, 600);
+        }
     }
 };
 
@@ -2020,11 +2048,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.getElementById('auth-modal').style.display = 'none';
             } catch (error) {
                 console.error("Auth Error:", error);
-                errorEl.innerText = "שגיאה: אימייל, סיסמה או בעיה בשרת.";
+                errorEl.innerText = "שגיאה: אימייל או סיסמה או בעיה בשרת.";
             }
         });
     }
-    
 });
 
 async function loadStatsFromDB(uid) {
