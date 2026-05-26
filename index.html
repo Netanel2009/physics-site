@@ -9,90 +9,113 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* עיצוב חדש ומודרני לכל כפתורי החזרה באתר */
+        .btn-back {
+            display: inline-flex !important;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%) !important;
+            color: white !important;
+            border: none !important;
+            padding: 10px 24px !important;
+            border-radius: 30px !important;
+            font-size: 15px !important;
+            font-weight: bold !important;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        /* אפקט ריחוף */
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%) !important;
+        }
+
+        /* אפקט לחיצה */
+        .btn-back:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+    </style>
 </head>
 
 <body>
 
     <div id="loading-screen">
-    <div id="particles"></div>
-    <div class="loader-content">
-        <i class="fa-solid fa-atom"></i>
-        <h1 id="typing-logo"></h1>
+        <div id="particles"></div>
+        <div class="loader-content">
+            <i class="fa-solid fa-atom"></i>
+            <h1 id="typing-logo"></h1>
+        </div>
     </div>
-</div>
 
     <nav class="navbar">
-
-        
-        <!-- צד ימין: לוגו + גביע -->
-        <!-- צד ימין -->
-    <div style="display:flex; align-items:center;">
-
-        <!-- לוגו -->
-        <div class="logo" onclick="router('home')" style="cursor:pointer;">
-            <i class="fa-solid fa-atom fa-spin"></i>
-            <span>PhysicsMaster</span>
-        </div>
-    </div>
-
-
-    <!-- אמצע: ניווט -->
-    <div class="nav-links">
-        <span onclick="scrollToSection('learning')">מרכז למידה</span>
-        <span onclick="scrollToSection('about')">אודות</span>
-        <span onclick="scrollToSection('testimonials')">תגובות</span>
-        <span onclick="scrollToSection('contact')">צור קשר</span>
-        <span onclick="router('admin')" style="font-size:0.9rem; opacity:0.7;">
-            <i class="fa-solid fa-user-shield"></i>
-        </span>
-    </div>
-
-
-    <!-- צד שמאל: פרופיל + XP (לא נוגעים בזה) -->
-    <div id="auth-section">
-
-        <button id="login-trigger-btn"
-            class="btn-main"
-            onclick="document.getElementById('auth-modal').style.display='flex'">
-            התחברות
-        </button>
-
-        <div id="user-profile" class="user-profile" style="display:none;">
-            <img id="user-photo"
-                src="https://ui-avatars.com/api/?name=User&background=random"
-                alt="Profile">
-
-            <div class="profile-dropdown">
-                <p id="user-name-display">שם משתמש</p>
-                <hr>
-                <a href="#" onclick="openProfilePicModal(event)" style="display: flex; align-items: center; gap: 8px; padding: 10px 15px; color: #1e293b; text-decoration: none; font-weight: 500; transition: 0.2s;" onmouseover="this.style.background='rgba(37, 99, 235, 0.1)'" onmouseout="this.style.background='none'">
-                    <i class="fa-solid fa-camera" style="color: var(--primary);"></i> שנה תמונת פרופיל
-                </a>
-                <span onclick="handleLogout()">
-                    התנתק <i class="fa-solid fa-right-from-bracket"></i>
-                </span>
+        <div style="display:flex; align-items:center;">
+            <div class="logo" onclick="router('home')" style="cursor:pointer;">
+                <i class="fa-solid fa-atom fa-spin"></i>
+                <span>PhysicsMaster</span>
             </div>
         </div>
 
-        <div id="level-widget" class="level-widget" style="display:none;">
-            <div class="level-circle">
-                <span id="current-level">1</span>
-            </div>
+        <div class="nav-links">
+            <span onclick="scrollToSection('learning')">מרכז למידה</span>
+            <span onclick="goToHowItWorks()">איך זה עובד?</span>
+            <span onclick="scrollToSection('about')">אודות</span>
+            <span onclick="scrollToSection('testimonials')">תגובות</span>
+            <span onclick="scrollToSection('contact')">צור קשר</span>
+            <span onclick="router('admin')" style="font-size:0.9rem; opacity:0.7;">
+                <i class="fa-solid fa-user-shield"></i>
+            </span>
+        </div>
 
-            <div class="xp-container">
-                <div class="xp-bar-bg">
-                    <div class="xp-bar-fill" id="xp-bar"></div>
+        <div id="auth-section">
+            <button id="login-trigger-btn"
+                class="btn-main"
+                onclick="document.getElementById('auth-modal').style.display='flex'">
+                התחברות
+            </button>
+
+            <div id="user-profile" class="user-profile" style="display:none;">
+                <img id="user-photo"
+                    src="https://ui-avatars.com/api/?name=User&background=random"
+                    alt="Profile">
+
+                <div class="profile-dropdown">
+                    <p id="user-name-display">שם משתמש</p>
+                    <hr>
+                    <a href="#" onclick="openProfilePicModal(event)" style="display: flex; align-items: center; gap: 8px; padding: 10px 15px; color: #1e293b; text-decoration: none; font-weight: 500; transition: 0.2s;" onmouseover="this.style.background='rgba(37, 99, 235, 0.1)'" onmouseout="this.style.background='none'">
+                        <i class="fa-solid fa-camera" style="color: var(--primary);"></i> שנה תמונת פרופיל
+                    </a>
+                    <span onclick="handleLogout()">
+                        התנתק <i class="fa-solid fa-right-from-bracket"></i>
+                    </span>
                 </div>
-                <span class="xp-text">
-                    <span id="current-xp">0</span> /
-                    <span id="xp-needed">100</span>
-                </span>
+            </div>
+
+            <h2>רמה:</h2>    
+            <div id="level-widget" class="level-widget" style="display:none;">
+                <div class="level-circle">
+                    <span id="current-level"> 1</span>
+                </div>
+
+                <div class="xp-container">
+                    <div class="xp-bar-bg">
+                        <div class="xp-bar-fill" id="xp-bar"></div>
+                    </div>
+                    <span class="xp-text">
+                        <span id="current-xp">0</span> /
+                        <span id="xp-needed">100</span>
+                    </span>
+                </div>
             </div>
         </div>
-
-    </div>
-
-</nav>
+    </nav>
 
     <main id="app-container"></main>
     
@@ -126,25 +149,14 @@
         </div>
     </div>
     
-    
-
-    <!-- AI Chat Widget -->
     <div id="ai-chat-box">
-
-        <!-- Header -->
         <div class="chat-header">
             <span>צ'אט שאלות 🤖</span>
             <button class="chat-close-btn" onclick="toggleChat()">✖</button>
         </div>
-
-        <!-- Messages -->
         <div id="chat-messages"></div>
-
-        <!-- (אם תרצה בהמשך אפשר להוסיף כאן שדה כתיבה) -->
-
     </div>
 
-    <!-- Leaderboard Sidebar -->
     <div id="leaderboard-sidebar">
         <h3>🏆 טופ 5</h3>
         <div id="leaderboard-list"></div>
@@ -152,25 +164,20 @@
     <button id="leaderboard-toggle" onclick="toggleLeaderboard()">
         🥇
     </button>
-    <!-- Achievements Button -->
     <button id="achievements-btn" onclick="toggleAchievements()">
         🎯
     </button>
-
-        
     
     <button onclick="router('progress')" class="progress-icon">
         <i class="fa-solid fa-chart-line"></i>
     </button>
-    <!-- Achievements Modal -->
     <div id="achievements-modal" class="achievements-overlay">
         <div class="achievements-card">
             <h2>🏆 הישגים</h2>
             <div id="achievements-list"></div>
-            <button class="btn-back" onclick="toggleAchievements()">סגור</button>
+            <button class="btn-back" onclick="toggleAchievements()" style="background: linear-gradient(135deg, #4facfe, #00f2fe); color: white; padding: 10px 20px; border-radius: 30px; border: none; cursor: pointer;">סגור</button>
         </div>
     </div>
-    <!-- Bot Floating Button -->
     <button class="chat-fab" onclick="toggleChat()">
         🤖
     </button>
@@ -191,14 +198,14 @@
 
             <div class="profile-modal-actions">
                 <button class="btn-main" onclick="saveProfilePic()" style="padding: 10px 25px;">שמור תמונה</button>
-                <button class="btn-back" onclick="closeProfilePicModal()" style="margin:0; background:#e2e8f0; color:#475569; border:none; padding: 10px 20px;">ביטול</button>
+                <button class="btn-back" onclick="closeProfilePicModal()" style="margin:0; background:#e2e8f0; color:#475569; border:none; padding: 10px 20px; border-radius: 30px;">ביטול</button>
             </div>
         </div>
     </div>
 
     <div id="toast-container"></div>
     
-<input type="file" id="profile-file-input" accept="image/*" style="display: none;" onchange="handleProfileFileSelect(event)">
+    <input type="file" id="profile-file-input" accept="image/*" style="display: none;" onchange="handleProfileFileSelect(event)">
 
     <script type="module" src="script.js"></script>    
     <script>
@@ -224,11 +231,10 @@
             });
 
             function animate() {
-                if (!document.getElementById(canvasId)) return; // עוצר כשיוצאים מהעמוד
+                if (!document.getElementById(canvasId)) return;
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 count += speed;
 
-                // ציור 3 גלים חופפים ליצירת עומק תלת מימדי
                 for (let j = 0; j < 3; j++) {
                     ctx.beginPath();
                     ctx.strokeStyle = waveColor;
@@ -251,6 +257,157 @@
             }
             animate();
         };
+    </script>
+    
+    <script>
+    let activeExerciseObserver = null;
+
+    // פונקציה לייצור מחרוזת ה-HTML של אזור ההסבר החדש
+    // פונקציה לייצור מחרוזת ה-HTML המעודכנת
+    // פונקציה לייצור מחרוזת ה-HTML המעודכנת עם קטע הסרטונים והמשימות
+    function generateHowItWorksHTML() {
+        return `
+            <section id="how-it-works" style="margin-top: 40px; margin-bottom: 40px;">
+                <h2 class="section-title">איך זה עובד? 🚀</h2>
+                <div style="max-width: 900px; margin: 0 auto; text-align: right; direction: rtl; padding: 20px;">
+                    <p style="font-size: 1.35rem; font-weight: 500; line-height: 1.6; margin-bottom: 35px; color: #f1f5f9; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.4);">
+                        מערכת <strong style="color: #4facfe;">PhysicsMaster</strong> משלבת למידה חווייתית. ככל שתלמדו יותר, כך תתקדמו ותעלו ברמות! 🎓
+                    </p>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div style="background: rgba(255, 255, 255, 0.85); padding: 20px; border-radius: 15px; border-right: 5px solid #3b82f6; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                            <h3 style="color: #0f172a; margin-bottom: 10px; font-size: 1.4rem;">
+                                <i class="fas fa-video" style="color: #3b82f6; margin-left: 8px;"></i> סרטוני הסבר ותרגול משימות
+                            </h3>
+                            <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
+                                בכל נושא תמצאו סרטוני הסבר ממצים שמפשטים את החומר המורכב ביותר. אחרי הצפייה, גשו לתרגול המשימות האינטראקטיבי שלנו – כל תרגיל שתפתרו יקרב אתכם צעד נוסף לעבר השליטה המלאה בחומר.
+                            </p>
+                        </div>
+
+                        <div style="background: rgba(255, 255, 255, 0.85); padding: 20px; border-radius: 15px; border-right: 5px solid #f59e0b; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                            <h3 style="color: #0f172a; margin-bottom: 10px; font-size: 1.4rem;">
+                                <i class="fas fa-star" style="color: #f59e0b; margin-left: 8px;"></i> צבירת נקודות (XP) ו-Leaderboard
+                            </h3>
+                            <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
+                                על כל פתרון נכון תרוויחו נקודות ניסיון (XP). הנקודות הללו יציבו אתכם ב-<strong>Leaderboard</strong> (טבלת המובילים) שלנו! תתחרו עם חברים ותראו מי מגיע לטופ 5 השבועי.
+                            </p>
+                        </div>
+
+                        <div style="background: rgba(255, 255, 255, 0.85); padding: 20px; border-radius: 15px; border-right: 5px solid #8b5cf6; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                            <h3 style="color: #0f172a; margin-bottom: 10px; font-size: 1.4rem;">
+                                <i class="fas fa-chart-line" style="color: #8b5cf6; margin-left: 8px;"></i> 📊 ממוצע ציונים בנושאים 📊
+                            </h3>
+                            <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
+                                המערכת עוקבת אחרי ההתקדמות שלכם ומחשבת ממוצע ציונים לכל נושא בנפרד. זה הכלי שלכם להבין איפה אתם מצטיינים ואיפה כדאי לתרגל עוד קצת כדי להשתפר.
+                            </p>
+                        </div>
+
+                        <div style="background: rgba(255, 255, 255, 0.85); padding: 20px; border-radius: 15px; border-right: 5px solid #10b981; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                            <h3 style="color: #0f172a; margin-bottom: 10px; font-size: 1.4rem;">
+                                <i class="fas fa-robot" style="color: #10b981; margin-left: 8px;"></i> למידה חכמה ותמיכה
+                            </h3>
+                            <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
+                                נתקעתם? הבוט החכם שלנו זמין בכל רגע למתן הסברים ורמזים. שילוב של סרטונים, תרגול אישי וליווי צמוד – זו הדרך שלכם להצליח בפיזיקה!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        `;
+    }
+
+    // מאזין חכם שמזריק את הקטע בדיוק מעל "אודות" ברגע ש"אודות" נוצר על המסך
+    const appObserver = new MutationObserver(() => {
+        const aboutSection = document.getElementById('about'); // אודות תמיד קיים ובטוח לשימוש
+        const existingHowItWorks = document.getElementById('how-it-works');
+        
+        if (aboutSection && !existingHowItWorks) {
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = generateHowItWorksHTML().trim();
+            // מכניס את הבלוק של "איך זה עובד" בדיוק לפני הבלוק של ה"אודות"
+            aboutSection.insertAdjacentElement('beforebegin', tempDiv.firstChild);
+        }
+    });
+
+    // הפעלת המאזין על מיכל האפליקציה המרכזי
+    document.addEventListener("DOMContentLoaded", () => {
+        const appContainer = document.getElementById('app-container');
+        if (appContainer) {
+            appObserver.observe(appContainer, { childList: true, subtree: true });
+        }
+    });
+
+    // פונקציית ניווט חכמה ומאובטחת לכפתור "איך זה עובד"
+    window.goToHowItWorks = function() {
+        const section = document.getElementById('how-it-works');
+        
+        if (section) {
+            // אם אנחנו כבר בעמוד הבית והאזור קיים - גלול אליו
+            section.scrollIntoView({ behavior: 'smooth' });
+        } else if (typeof window.router === 'function') {
+            // אם אנחנו בעמוד אחר (כמו מסך תרגול) - נווט לעמוד הבית קודם!
+            window.router('home');
+            // חכה קצת שהעמוד ייטען ואז תגלול
+            setTimeout(() => {
+                const newSection = document.getElementById('how-it-works');
+                if(newSection) newSection.scrollIntoView({ behavior: 'smooth' });
+            }, 300);
+        }
+    };
+
+    // שכפול הכפתור במסך השאלות
+    const autoCloneButton = setInterval(() => {
+        if (window.router) {
+            clearInterval(autoCloneButton);
+            
+            const originalRouter = window.router; 
+            
+            window.router = function(view, data = null) {
+                const result = originalRouter(view, data);
+                
+                const appContainer = document.getElementById('app-container');
+                if (!appContainer) return result;
+
+                const oldClone = appContainer.querySelector('.btn-back-cloned-wrapper');
+                if (oldClone) oldClone.remove();
+
+                if (activeExerciseObserver) {
+                    activeExerciseObserver.disconnect();
+                    activeExerciseObserver = null;
+                }
+
+                if (view === 'active_exercise') {
+                    const tryCloning = () => {
+                        if (appContainer.querySelector('.btn-back-cloned-wrapper')) return;
+
+                        const originalBtn = appContainer.querySelector('.btn-back');
+                        if (originalBtn) {
+                            const clonedBtn = originalBtn.cloneNode(true);
+                            const wrapper = document.createElement('div');
+                            wrapper.className = 'btn-back-cloned-wrapper';
+                            wrapper.style.textAlign = 'right';
+                            wrapper.style.width = '100%';
+                            wrapper.style.marginBottom = '30px';
+                            wrapper.style.padding = '0 20px';
+                            
+                            wrapper.appendChild(clonedBtn);
+                            appContainer.insertBefore(wrapper, appContainer.firstChild);
+                            
+                            if (activeExerciseObserver) {
+                                activeExerciseObserver.disconnect();
+                            }
+                        }
+                    };
+
+                    tryCloning();
+                    activeExerciseObserver = new MutationObserver(() => { tryCloning(); });
+                    activeExerciseObserver.observe(appContainer, { childList: true, subtree: true });
+                }
+
+                return result;
+            };
+        }
+    }, 50);
     </script>
 </body>
 </html>
