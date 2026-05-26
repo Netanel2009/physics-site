@@ -82,7 +82,7 @@ section {
     margin-bottom: 40px;
 }
 
-#about, #dynamic-comments, #contact, #learning {
+#about, #dynamic-comments, #contact, #learning, #how-it-works {
     background: var(--light-glass);
     backdrop-filter: blur(10px);
     border-radius: 30px;
@@ -96,9 +96,9 @@ section {
 .section-title {
     font-size: 3rem;
     margin-bottom: 40px;
-    color: var(--dark);
+    color: var(white);
     font-weight: 900;
-    text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-shadow: 0 2px 5px rgb(255, 255, 255);
 }
 
 /* --- Hero --- */
@@ -2468,3 +2468,50 @@ footer {
     padding-bottom: 10px;
 }
 
+
+/* מיכל הכפתור - מאפשר למקם אותו בצד ימין למעלה */
+.back-button-container {
+    margin: 20px;
+    text-align: right; /* מצמיד את הכפתור לימין במידה והאתר בעברית */
+}
+
+/* עיצוב הכפתור עצמו */
+.btn-back-floating {
+    position: fixed;
+    top: 140px; /* שינינו מ-90px ל-140px כדי שיורד למטה */
+    right: 20px; /* צמוד לימין */
+    z-index: 999; /* תמיד יישאר מעל התוכן */
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+/* אפקט במעבר עכבר (Hover) */
+.btn-back:hover {
+    transform: translateY(-3px); /* מרים את הכפתור קצת למעלה */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25); /* מגדיל את הצל */
+    background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%); /* הופך את כיוון הגרדיאנט */
+}
+
+/* אפקט בלחיצה */
+.btn-back:active {
+    transform: translateY(0); /* מחזיר את הכפתור למטה */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* עיצוב לחץ עצמו */
+.btn-back .arrow {
+    font-size: 20px;
+    line-height: 1;
+}
